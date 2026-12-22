@@ -1,0 +1,368 @@
+/* =====================================================================
+   SysPet · pet.css
+   ---------------------------------------------------------------------
+   All selectors are scoped to .syspet / .syspet-enabled so nothing in
+   the existing dashboard styles is affected.
+   ===================================================================== */
+
+/* ---------- hide the legacy ASCII pet only while this module runs ---------- */
+.pet-panel.syspet-enabled > .cup-container,
+.pet-panel.syspet-enabled > #pet-mood,
+.pet-panel.syspet-enabled > #pet-message {
+    display: none;
+}
+
+/* ---------- mood colour themes ---------- */
+.syspet {
+    --pet-accent: #38bdf8;
+    --pet-accent-soft: rgba(56, 189, 248, 0.16);
+    --pet-aura: rgba(56, 189, 248, 0.30);
+    --pet-body-1: #ffffff;
+    --pet-body-2: #dbeefc;
+    --pet-blush: #fb7185;
+    --pet-liquid: #9a6234;
+    --pet-ink: #0b1220;
+    --pet-ease: cubic-bezier(.4, 0, .2, 1);
+}
+.syspet[data-mood="tired"]    { --pet-accent:#f59e0b; --pet-accent-soft:rgba(245,158,11,.16); --pet-aura:rgba(245,158,11,.26); --pet-body-1:#fffdf5; --pet-body-2:#f3e6c4; --pet-liquid:#6f4423; }
+.syspet[data-mood="hungry"]   { --pet-accent:#84cc16; --pet-accent-soft:rgba(132,204,22,.16); --pet-aura:rgba(132,204,22,.26); --pet-body-1:#fbfff2; --pet-body-2:#dcefb8; }
+.syspet[data-mood="feverish"] { --pet-accent:#ef4444; --pet-accent-soft:rgba(239,68,68,.16); --pet-aura:rgba(239,68,68,.34); --pet-body-1:#fff5f5; --pet-body-2:#fbc4c4; --pet-blush:#e11d48; }
+.syspet[data-mood="scared"]   { --pet-accent:#a855f7; --pet-accent-soft:rgba(168,85,247,.18); --pet-aura:rgba(168,85,247,.32); --pet-body-1:#fbf8ff; --pet-body-2:#ddd0fb; }
+.syspet[data-mood="worried"]  { --pet-accent:#2dd4bf; --pet-accent-soft:rgba(45,212,191,.16); --pet-aura:rgba(45,212,191,.26); --pet-body-1:#f6fffd; --pet-body-2:#c8efe8; }
+.syspet[data-mood="sleeping"] { --pet-accent:#818cf8; --pet-accent-soft:rgba(129,140,248,.16); --pet-aura:rgba(99,102,241,.24); --pet-body-1:#eef0fb; --pet-body-2:#c3c8e8; --pet-blush:#c084fc; }
+
+/* ---------- layout ---------- */
+.syspet {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(260px, 1.1fr);
+    gap: 24px;
+    align-items: center;
+    text-align: left;
+    margin-top: 6px;
+}
+
+.syspet-stage {
+    position: relative;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 78px;
+    border-radius: 18px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.syspet-aura {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 50% 62%, var(--pet-aura) 0%, transparent 58%),
+        radial-gradient(circle at 50% 120%, var(--pet-accent-soft) 0%, transparent 60%);
+    transition: background 0.8s var(--pet-ease);
+}
+.syspet[data-mood="sleeping"] .syspet-aura { opacity: 0.7; }
+
+/* ---------- speech bubble ---------- */
+.syspet-bubble {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(86%, 340px);
+    min-height: 46px;
+    padding: 11px 15px;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35), 0 0 0 3px var(--pet-accent-soft);
+    transition: box-shadow 0.6s var(--pet-ease);
+}
+.syspet-bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 16px;
+    height: 16px;
+    background: #f8fafc;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 3px;
+}
+.syspet-bubble.is-popping { animation: syspet-pop 0.35s var(--pet-ease); }
+@keyframes syspet-pop {
+    0%   { transform: translateX(-50%) scale(.92); opacity: .6; }
+    60%  { transform: translateX(-50%) scale(1.03); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+/* ---------- the pet button + svg ---------- */
+.syspet-pet {
+    all: unset;
+    cursor: pointer;
+    display: block;
+    width: min(100%, 270px);
+    -webkit-tap-highlight-color: transparent;
+}
+.syspet-pet:hover { background: none; transform: none; }
+.syspet-pet:focus-visible { outline: 2px dashed var(--pet-accent); outline-offset: 4px; border-radius: 16px; }
+.syspet-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* transforms on SVG groups use their own box */
+.syspet-svg g, .syspet-svg ellipse, .syspet-svg path, .syspet-svg text {
+    transform-box: fill-box;
+}
+
+/* body parts */
+.sp-stop-1 { stop-color: var(--pet-body-1); transition: stop-color .8s var(--pet-ease); }
+.sp-stop-2 { stop-color: var(--pet-body-2); transition: stop-color .8s var(--pet-ease); }
+.sp-body   { fill: url(#sp-body-grad); stroke: var(--pet-ink); stroke-width: 3; }
+.sp-shine  { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: .55; }
+.sp-handle { fill: none; stroke: var(--pet-ink); stroke-width: 17; stroke-linecap: round; }
+.sp-handle-inner { fill: none; stroke: var(--pet-body-2); stroke-width: 11; stroke-linecap: round; transition: stroke .8s var(--pet-ease); }
+.sp-foot   { fill: #334155; stroke: var(--pet-ink); stroke-width: 3; }
+.sp-rim    { fill: var(--pet-body-1); stroke: var(--pet-ink); stroke-width: 3; transition: fill .8s; }
+.sp-inside { fill: #2a1a10; }
+.sp-liquid { fill: var(--pet-liquid); transform-origin: center; transition: transform 1s var(--pet-ease), fill .8s; }
+.sp-liquid-shine { fill: #fff; opacity: .7; transition: opacity .6s; }
+.sp-band   { fill: var(--pet-accent); transition: fill .8s var(--pet-ease); }
+.sp-band-line { fill: rgba(11, 18, 32, .35); }
+.sp-screen { fill: #0b1220; stroke: rgba(255,255,255,.12); }
+.sp-readout {
+    fill: var(--pet-accent);
+    font: 700 10px "Courier New", ui-monospace, monospace;
+    letter-spacing: .5px;
+    transition: fill .8s;
+    filter: drop-shadow(0 0 2px var(--pet-accent));
+}
+
+/* face */
+.sp-eye    { fill: var(--pet-ink); stroke: var(--pet-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.sp-sclera { fill: #fff; stroke: var(--pet-ink); stroke-width: 2.5; opacity: 0; transition: opacity .35s; }
+.sp-hl     { fill: #fff; transition: opacity .35s; }
+.sp-bags   { fill: none; stroke: #a78bba; stroke-width: 2.5; stroke-linecap: round; opacity: 0; transition: opacity .5s; }
+.syspet[data-mood="tired"] .sp-bags { opacity: .8; }
+.sp-brow   { fill: none; stroke: var(--pet-ink); stroke-width: 4; stroke-linecap: round; transition: opacity .4s; }
+.sp-mouth  { fill: #3b1424; stroke: var(--pet-ink); stroke-width: 3; stroke-linejoin: round; }
+.sp-tongue { fill: #fb7185; transition: opacity .35s; }
+.sp-cheek  { fill: var(--pet-blush); filter: blur(1.5px); transition: opacity .6s, fill .6s; }
+.sp-blink  { transform-origin: center; transition: transform 90ms ease-in; }
+.sp-blink.is-blinking { transform: scaleY(.08); }
+
+/* ---------- mood props (all hidden by default) ---------- */
+.sp-steam path { fill: none; stroke: #e2e8f0; stroke-width: 5; stroke-linecap: round; opacity: 0; }
+.sp-sparkles path { fill: #fde68a; opacity: 0; transform-origin: center; }
+.sp-heat path { fill: none; stroke: #f87171; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.sp-sweat  { fill: #7dd3fc; stroke: #0369a1; stroke-width: 1.5; opacity: 0; transition: opacity .4s; }
+.sp-thermo { opacity: 0; transition: opacity .4s; }
+.sp-thermo-glass { fill: #f1f5f9; stroke: var(--pet-ink); stroke-width: 2; }
+.sp-thermo-mercury { fill: #ef4444; }
+.sp-thermo-bulb { fill: #ef4444; stroke: var(--pet-ink); stroke-width: 2; }
+.sp-drool  { fill: #bae6fd; stroke: #0284c7; stroke-width: 1.2; opacity: 0; }
+.sp-grumble path { fill: none; stroke: var(--pet-accent); stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.sp-cap    { opacity: 0; transform-origin: 30% 100%; transform: translateY(-14px) rotate(-8deg); transition: opacity .5s, transform .6s var(--pet-ease); }
+.sp-cap-body { fill: var(--pet-accent); stroke: var(--pet-ink); stroke-width: 3; stroke-linejoin: round; }
+.sp-cap-band { fill: none; stroke: #f8fafc; stroke-width: 9; stroke-linecap: round; }
+.sp-cap-pom { fill: #f8fafc; stroke: var(--pet-ink); stroke-width: 2.5; }
+.sp-excl, .sp-question {
+    font: 900 44px Arial, sans-serif;
+    fill: var(--pet-accent);
+    stroke: var(--pet-ink); stroke-width: 2;
+    opacity: 0;
+    transform-origin: center bottom;
+}
+.sp-question { font-size: 34px; }
+.sp-zzz text { font: 800 16px Arial, sans-serif; fill: #c7d2fe; opacity: 0; }
+.sp-zzz text:nth-child(2) { font-size: 20px; }
+.sp-zzz text:nth-child(3) { font-size: 26px; }
+
+/* happy: steam + sparkles */
+.syspet[data-mood="happy"] .sp-steam path { animation: sp-steam 3.2s ease-in-out infinite; }
+.syspet[data-mood="happy"] .sp-sparkles path { animation: sp-twinkle 2.6s ease-in-out infinite; }
+/* tired: slow heavy steam + sweat */
+.syspet[data-mood="tired"] .sp-steam path { animation: sp-steam 5s ease-in-out infinite; }
+.syspet[data-mood="tired"] .sp-sweat { opacity: 1; animation: sp-drip 2.4s ease-in infinite; }
+/* hungry: empty cup, drool, tummy grumbles */
+.syspet[data-mood="hungry"] .sp-drool { animation: sp-drool 2.2s ease-in infinite; }
+.syspet[data-mood="hungry"] .sp-grumble path { animation: sp-grumble 2.8s ease-out infinite; }
+/* feverish: thermometer, heat waves, fast steam */
+.syspet[data-mood="feverish"] .sp-thermo { opacity: 1; }
+.syspet[data-mood="feverish"] .sp-sweat { opacity: 1; animation: sp-drip 1.3s ease-in infinite; }
+.syspet[data-mood="feverish"] .sp-heat path { animation: sp-heat 1.4s ease-in-out infinite; }
+.syspet[data-mood="feverish"] .sp-steam path { stroke: #fecaca; animation: sp-steam 1.6s ease-in-out infinite; }
+/* scared: exclamation + sweat */
+.syspet[data-mood="scared"] .sp-excl { animation: sp-alert .9s ease-in-out infinite; }
+.syspet[data-mood="scared"] .sp-sweat { opacity: 1; animation: sp-drip 1s ease-in infinite; }
+/* worried: question mark + small sweat, eyes glance around */
+.syspet[data-mood="worried"] .sp-question { animation: sp-wonder 2.4s ease-in-out infinite; }
+.syspet[data-mood="worried"] .sp-sweat { opacity: .9; }
+.syspet[data-mood="worried"] .sp-glance { animation: sp-glance 4.5s ease-in-out infinite; }
+/* sleeping: nightcap + Zzz */
+.syspet[data-mood="sleeping"] .sp-cap { opacity: 1; transform: none; }
+.syspet[data-mood="sleeping"] .sp-zzz text { animation: sp-zzz 3s ease-in-out infinite; }
+
+.sp-steam path:nth-child(2), .sp-sparkles g:nth-child(2) path, .sp-heat path:nth-child(2), .sp-zzz text:nth-child(2) { animation-delay: .5s !important; }
+.sp-steam path:nth-child(3), .sp-sparkles g:nth-child(3) path, .sp-heat path:nth-child(3), .sp-zzz text:nth-child(3) { animation-delay: 1s !important; }
+.sp-grumble path:nth-child(2) { animation-delay: .15s !important; }
+
+/* ---------- idle motion: float, breathe, shadow ---------- */
+.sp-float   { animation: sp-float 4s ease-in-out infinite; }
+.sp-shadow  { fill: rgba(0, 0, 0, .45); transform-origin: center; animation: sp-shadow 4s ease-in-out infinite; }
+.sp-breathe { transform-origin: 50% 100%; animation: sp-breathe 3.2s ease-in-out infinite; }
+.sp-moodmove, .sp-react { transform-origin: 50% 100%; }
+
+.syspet[data-mood="tired"] .sp-breathe    { animation-duration: 4.4s; }
+.syspet[data-mood="tired"] .sp-moodmove   { transform: rotate(-3deg) translateY(4px); transition: transform .8s var(--pet-ease); }
+.syspet[data-mood="hungry"] .sp-moodmove  { animation: sp-rumble 2.8s ease-in-out infinite; }
+.syspet[data-mood="feverish"] .sp-moodmove{ animation: sp-sway 1.8s ease-in-out infinite; }
+.syspet[data-mood="scared"] .sp-moodmove  { animation: sp-tremble .12s linear infinite; }
+.syspet[data-mood="scared"] .sp-breathe   { animation-duration: 1s; }
+.syspet[data-mood="worried"] .sp-moodmove { animation: sp-fidget 3.6s ease-in-out infinite; }
+.syspet[data-mood="sleeping"] .sp-breathe { animation: sp-breathe-deep 5s ease-in-out infinite; }
+.syspet[data-mood="sleeping"] .sp-float,
+.syspet[data-mood="sleeping"] .sp-shadow  { animation-duration: 7s; }
+.sp-moodmove { transition: transform .8s var(--pet-ease); }
+
+/* ---------- one-shot reactions ---------- */
+.sp-react.is-jumping   { animation: sp-jump 1s cubic-bezier(.3,.7,.4,1); }
+.sp-react.is-startled  { animation: sp-startle .7s ease-out; }
+.sp-react.is-switching { animation: sp-switch .52s var(--pet-ease); }
+.sp-react.is-squished  { animation: sp-squish .45s var(--pet-ease); }
+
+.syspet-fx { position: absolute; left: 50%; top: 58%; width: 0; height: 0; pointer-events: none; }
+.syspet-confetti {
+    position: absolute;
+    width: 8px; height: 12px;
+    border-radius: 2px;
+    animation: sp-confetti 1.2s cubic-bezier(.2,.7,.4,1) forwards;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes sp-float   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes sp-shadow  { 0%,100% { transform: scaleX(1); opacity: .9; } 50% { transform: scaleX(.86); opacity: .6; } }
+@keyframes sp-breathe { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.028); } }
+@keyframes sp-breathe-deep { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 1.045); } }
+@keyframes sp-steam   { 0% { opacity: 0; transform: translateY(8px); } 35% { opacity: .65; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes sp-twinkle { 0%,100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes sp-drip    { 0% { transform: translateY(-4px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+@keyframes sp-drool   { 0%,30% { transform: scaleY(.4); opacity: 0; transform-origin: top; } 60% { opacity: 1; transform: scaleY(1); } 100% { transform: translateY(10px); opacity: 0; } }
+@keyframes sp-grumble { 0%,55% { opacity: 0; } 65% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sp-rumble  { 0%,55%,100% { transform: translateX(0); } 60% { transform: translateX(-3px) rotate(-1deg); } 65% { transform: translateX(3px) rotate(1deg); } 70% { transform: translateX(-2px); } 75% { transform: translateX(0); } }
+@keyframes sp-heat    { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: .9; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes sp-sway    { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes sp-tremble { 0%,100% { transform: translateX(-1.2px); } 50% { transform: translateX(1.2px); } }
+@keyframes sp-alert   { 0%,100% { opacity: 1; transform: scale(1) rotate(-4deg); } 50% { opacity: 1; transform: scale(1.18) rotate(4deg); } }
+@keyframes sp-wonder  { 0%,100% { opacity: .95; transform: translateY(0) rotate(-6deg); } 50% { opacity: .95; transform: translateY(-6px) rotate(8deg); } }
+@keyframes sp-glance  { 0%,20%,100% { transform: translateX(0); } 30%,45% { transform: translateX(-3px); } 60%,75% { transform: translateX(3px); } }
+@keyframes sp-fidget  { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-1.5deg); } 75% { transform: rotate(1.5deg); } }
+@keyframes sp-zzz     { 0% { opacity: 0; transform: translate(0, 6px) scale(.7); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -14px) scale(1.1); } }
+@keyframes sp-jump    { 0% { transform: translateY(0) scale(1,1); } 15% { transform: translateY(0) scale(1.12,.86); } 40% { transform: translateY(-34px) scale(.92,1.1); } 65% { transform: translateY(0) scale(1.1,.9); } 80% { transform: translateY(-8px) scale(1); } 100% { transform: translateY(0) scale(1); } }
+@keyframes sp-startle { 0% { transform: translateY(0); } 20% { transform: translateY(-18px) scale(.95,1.08); } 40% { transform: translateY(0) translateX(-5px); } 55% { transform: translateX(5px); } 70% { transform: translateX(-3px); } 100% { transform: none; } }
+@keyframes sp-switch  { 0% { transform: scale(1,1); } 35% { transform: scale(1.06,.93); } 70% { transform: scale(.97,1.04); } 100% { transform: scale(1,1); } }
+@keyframes sp-squish  { 0% { transform: scale(1,1); } 30% { transform: scale(1.12,.86); } 60% { transform: scale(.94,1.08); } 100% { transform: scale(1,1); } }
+@keyframes sp-confetti {
+    0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+}
+
+/* ---------- info panel ---------- */
+.syspet-info { display: flex; flex-direction: column; gap: 14px; }
+
+.syspet-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.syspet-chip {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--pet-accent-soft);
+    border: 1px solid var(--pet-accent);
+    color: #f8fafc;
+    font-size: 20px; font-weight: 700;
+    transition: background .6s, border-color .6s;
+}
+.syspet-chip-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--pet-accent);
+    box-shadow: 0 0 10px var(--pet-accent);
+    transition: background .6s, box-shadow .6s;
+}
+.syspet-preview {
+    font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 6px;
+    background: #334155; color: #e2e8f0;
+}
+.syspet-live { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #94a3b8; }
+.syspet-live i { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: sp-live 1.6s ease-in-out infinite; }
+.syspet-live.is-offline i { background: #f87171; animation: none; }
+@keyframes sp-live { 0%,100% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); } 50% { box-shadow: 0 0 0 5px rgba(52,211,153,0); } }
+
+.syspet-why {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid var(--pet-accent);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: border-color .6s;
+}
+.syspet-why-label { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: #64748b; margin-bottom: 6px; }
+.syspet-why-title { font-size: 17px; font-weight: 700; color: #f1f5f9; }
+.syspet-why-detail { font-size: 14px; color: #cbd5e1; margin-top: 4px; line-height: 1.45; }
+.syspet-why-source { font-size: 12px; color: var(--pet-accent); margin-top: 8px; transition: color .6s; }
+
+.syspet-signals {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.syspet-signals li {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    font-size: 13px;
+    min-width: 0;
+}
+.syspet-signals i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
+.syspet-signals .k { color: #94a3b8; flex: none; }
+.syspet-signals .v { color: #f1f5f9; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.syspet-signals li.is-warn { border-color: var(--pet-accent); background: var(--pet-accent-soft); }
+.syspet-signals li.is-warn i { background: var(--pet-accent); box-shadow: 0 0 8px var(--pet-accent); }
+.syspet-signals li.is-off i { background: #475569; }
+.syspet-signals li.is-off .v { color: #64748b; }
+
+.syspet-history { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #64748b; }
+.syspet-history-dots { display: flex; gap: 5px; flex-wrap: wrap; }
+.syspet-hdot { width: 12px; height: 12px; border-radius: 4px; background: #38bdf8; }
+.syspet-hdot[data-mood="tired"]    { background: #f59e0b; }
+.syspet-hdot[data-mood="hungry"]   { background: #84cc16; }
+.syspet-hdot[data-mood="feverish"] { background: #ef4444; }
+.syspet-hdot[data-mood="scared"]   { background: #a855f7; }
+.syspet-hdot[data-mood="worried"]  { background: #2dd4bf; }
+.syspet-hdot[data-mood="sleeping"] { background: #818cf8; }
+
+.syspet-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+    .syspet { grid-template-columns: 1fr; }
+    .syspet-stage { min-height: 330px; }
+}
+
+/* ---------- reduced motion: keep the moods, drop the movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .syspet *, .syspet *::before, .syspet *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+    }
+    .syspet[data-mood="scared"] .sp-excl,
+    .syspet[data-mood="worried"] .sp-question,
+    .syspet[data-mood="sleeping"] .sp-zzz text,
+    .syspet[data-mood="happy"] .sp-sparkles path,
+    .syspet[data-mood="feverish"] .sp-heat path { opacity: 1; }
+}
