@@ -1,0 +1,12 @@
+# Data written while SysPet runs (created again on the next start)
+logs/
+/*-data.json
+data/*.json
+
+# Python and editor files
+__pycache__/
+*.pyc
+*.tmp
+.idea/
+.vscode/
+.DS_Store
