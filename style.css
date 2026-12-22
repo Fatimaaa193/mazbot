@@ -1,0 +1,755 @@
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: #f1f5f9;
+    padding: 25px;
+}
+
+/* HEADER */
+.header {
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    padding: 22px 28px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    color: #38bdf8;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #cbd5e1;
+}
+
+.status {
+    background: #064e3b;
+    color: #6ee7b7;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* DASHBOARD */
+.dashboard {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.panel h2 {
+    color: #7dd3fc;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.pet-panel {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+/* ASCII CUP */
+.cup-container {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 15px auto;
+    max-width: 480px;
+}
+
+#pet-face {
+    color: #38bdf8;
+    font-family: "Courier New", monospace;
+    font-size: clamp(12px, 2.2vw, 20px);
+    font-weight: bold;
+    line-height: 1.25;
+    white-space: pre;
+    display: inline-block;
+    text-align: left;
+}
+
+#pet-mood {
+    color: #38bdf8;
+    margin: 12px 0;
+}
+
+#pet-message {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+/* METRICS */
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.metric-card {
+    background: #0f172a;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #334155;
+}
+
+.metric-card h3 {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.metric-card p {
+    font-size: 27px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #38bdf8;
+}
+
+.progress {
+    height: 9px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* BUTTONS */
+button {
+    background: #0369a1;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+.mood-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.mood-demo-panel {
+    grid-column: 1 / -1;
+}
+
+.mood-demo-panel .mood-buttons {
+    align-items: center;
+}
+
+.demo-status {
+    margin-left: 10px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.demo-status.demo-on {
+    color: #fbbf24;
+}
+
+.mood-buttons .mood-live-btn {
+    background: #334155;
+}
+
+.mood-buttons .mood-live-btn:hover {
+    background: #475569;
+}
+
+.section-description {
+    color: #94a3b8;
+    margin-bottom: 15px;
+}
+
+/* ALERTS */
+#alerts-list {
+    padding-left: 20px;
+    color: #fbbf24;
+}
+
+#alerts-list li {
+    margin: 10px 0;
+}
+
+/* PREDICTION */
+#prediction {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* ACHIEVEMENTS (BONUS) */
+.achievements-panel {
+    grid-column: 1 / -1;
+}
+
+.achievements-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.achievements-header h2 {
+    margin-bottom: 0;
+}
+
+.achievements-count {
+    background: #0f172a;
+    color: #7dd3fc;
+    border: 1px solid #334155;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.achievement-card {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.achievement-card.unlocked {
+    border-color: #34d399;
+}
+
+.achievement-card.locked {
+    opacity: 0.85;
+}
+
+.achievement-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.achievement-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.achievement-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.achievement-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.achievement-top h3 {
+    color: #f1f5f9;
+    font-size: 15px;
+}
+
+.achievement-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.badge-unlocked {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.badge-locked {
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+}
+
+.achievement-desc {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.achievement-progress {
+    height: 6px;
+    margin-bottom: 6px;
+}
+
+.achievement-card.unlocked .achievement-progress .progress-fill {
+    background: #34d399;
+}
+
+.achievement-meta {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   LIVE HEALTH, CONNECTION & MEMORY UI
+===================================== */
+
+.hidden {
+    display: none !important;
+}
+
+.status-offline {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.connection-banner {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    padding: 14px 20px;
+    background: #450a0a;
+    border: 1px solid #ef4444;
+    color: #fecaca;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.pet-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.pet-header-row h2 {
+    margin-bottom: 0;
+}
+
+.health-badge {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+.health-good {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.health-warn {
+    background: #78350f;
+    color: #fde68a;
+}
+
+.health-critical,
+.health-offline {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.mood-reason {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.awareness-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 7px 14px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.awareness-label {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+@keyframes petReliefPulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.pet-relief {
+    animation: petReliefPulse 0.7s ease;
+}
+
+.metrics-panel {
+    grid-column: 1 / -1;
+}
+
+.metrics-panel .metrics {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 850px) {
+    .metrics-panel .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .metrics-panel .metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+.memory-panel {
+    grid-column: 1 / -1;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 750px) {
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.memory-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.memory-card span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.memory-card strong {
+    color: #7dd3fc;
+    font-size: 15px;
+    text-transform: capitalize;
+}
+
+.achievement-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #064e3b;
+    color: #ecfdf5;
+    border: 1px solid #34d399;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    font-size: 14px;
+    max-width: 340px;
+}
+
+/* REPORT CONTROLS & TIMELINE */
+.report-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.report-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.report-controls select,
+.report-controls input {
+    background: #0f172a;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.custom-range {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.report-health-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.smart-analysis-text {
+    color: #e2e8f0;
+    line-height: 1.65;
+    margin-top: 10px !important;
+}
+
+.mood-durations-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.mood-pill {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #7dd3fc;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.report-ach-row {
+    padding: 10px 0;
+    border-bottom: 1px solid #334155;
+    color: #cbd5e1;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    color: #64748b;
+    margin: 30px 0 5px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-panel {
+        grid-column: auto;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+}
+
+/* =====================================
+   SYSPET REPORT PAGE
+===================================== */
+
+body:has(#report-date) {
+    background: #101827;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+body:has(#report-date) header,
+body:has(#report-date) main section {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+}
+
+body:has(#report-date) h1 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+body:has(#report-date) h2 {
+    color: #7dd3fc;
+    margin-bottom: 18px;
+}
+
+body:has(#report-date) p {
+    color: #cbd5e1;
+    margin: 12px 0;
+}
+
+body:has(#report-date) a {
+    color: #38bdf8;
+}
+
+body:has(#report-date) table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+body:has(#report-date) th,
+body:has(#report-date) td {
+    padding: 14px;
+    border-bottom: 1px solid #334155;
+    text-align: left;
+}
+
+body:has(#report-date) th {
+    color: #38bdf8;
+}
+
+body:has(#report-date) td {
+    color: #f1f5f9;
+}
+
+body:has(#report-date) li {
+    color: #fbbf24;
+    margin: 12px 0;
+}
+
+@media (max-width: 600px) {
+    body:has(#report-date) {
+        padding: 10px;
+    }
+
+    body:has(#report-date) th,
+    body:has(#report-date) td {
+        padding: 8px;
+    }
+}
+
+/* =====================================
+   SYSPET PERFORMANCE CHART
+===================================== */
+
+.chart-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#performance-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.cpu-legend {
+    color: #38bdf8;
+}
+
+.memory-legend {
+    color: #a78bfa;
+}
+
+.disk-legend {
+    color: #34d399;
+}
+
+@media (max-width: 600px) {
+    .chart-legend {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .chart-container {
+        padding: 5px;
+    }
+}
+
+/* REPORT BUTTON */
+
+.report-link {
+    display: inline-block;
+    background: #0369a1;
+    color: white;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    margin-top: 12px;
+    transition: background 0.2s;
+}
+
+.report-link:hover {
+    background: #0284c7;
+}

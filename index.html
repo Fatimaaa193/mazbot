@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazbot - Your System Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="report.html" class="report-link">
+            View System Report
+        </a>
+        <div>
+            <h1>☕ Mazbot</h1>
+            <p>Your Live System Companion</p>
+        </div>
+        <span class="status" id="system-status">Connecting...</span>
+    </header>
+
+    <div id="connection-banner" class="connection-banner hidden" role="alert">
+        <strong>Monitoring Service Alert:</strong>
+        <span id="connection-banner-text">Unable to reach live collector data.</span>
+    </div>
+
+    <div id="achievement-toast" class="achievement-toast hidden" role="status" aria-live="polite"></div>
+
+    <main class="dashboard">
+
+        <!-- PET SECTION -->
+        <section class="panel pet-panel">
+            <div class="pet-header-row">
+                <h2>Meet Your Pet</h2>
+                <span class="health-badge" id="system-health">Checking...</span>
+            </div>
+
+            <div class="cup-container">
+                <pre id="pet-face"></pre>
+            </div>
+
+            <h2 id="pet-mood">Happy</h2>
+            <p id="pet-message">Initializing live system monitoring...</p>
+            <p id="mood-reason" class="mood-reason">Waiting for live metrics...</p>
+            <div class="awareness-strip" id="awareness-strip">
+                <span class="awareness-label">Live Awareness:</span>
+                <span id="awareness-event">Observing real-time host metrics...</span>
+            </div>
+        </section>
+
+        <!-- DEMO SECTION: Mood feeds the monitor demo readings, Live goes back to real data -->
+        <section class="panel mood-demo-panel">
+            <div class="mood-buttons">
+                <button type="button" id="demo-mood-btn">🎭 Mood</button>
+                <button type="button" id="demo-live-btn" class="mood-live-btn">📡 Live</button>
+                <span id="demo-status" class="demo-status">Showing: live readings</span>
+            </div>
+        </section>
+
+        <!-- METRICS SECTION -->
+        <section class="panel metrics-panel">
+            <div class="pet-header-row">
+                <h2>System Performance</h2>
+                <span class="mood-reason" id="last-updated">Last measured: --</span>
+            </div>
+
+            <div class="metrics">
+
+                <div class="metric-card">
+                    <h3>CPU Usage</h3>
+                    <p id="cpu">N/A</p>
+                    <div class="progress">
+                        <div id="cpu-bar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Memory Usage</h3>
+                    <p id="memory">N/A</p>
+                    <div class="progress">
+                        <div id="memory-bar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Disk Space Used</h3>
+                    <p id="disk">N/A</p>
+                    <div class="progress">
+                        <div id="disk-bar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>CPU Temperature</h3>
+                    <p id="temperature">N/A</p>
+                    <div class="progress">
+                        <div id="temp-bar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ALERTS SECTION -->
+        <section class="panel">
+            <h2>Recent Alerts</h2>
+            <ul id="alerts-list">
+                <li>Waiting for Guard Dog scan...</li>
+            </ul>
+        </section>
+
+        <!-- BRAIN SECTION -->
+        <section class="panel">
+            <h2>Brain Prediction</h2>
+            <p id="prediction">
+                Waiting for system prediction...
+            </p>
+        </section>
+
+        <!-- PET MEMORY / RECENT ACTIVITY SECTION -->
+        <section class="panel memory-panel">
+            <h2>Pet Memory &amp; Recent Activity</h2>
+            <p id="memory-summary" class="section-description">Analyzing historical monitoring data...</p>
+            <div class="memory-grid" id="memory-highlights"></div>
+        </section>
+
+        <!-- ACHIEVEMENTS SECTION -->
+        <section class="panel achievements-panel">
+            <div class="achievements-header">
+                <h2>Achievements</h2>
+                <span class="achievements-count" id="achievements-count">0 / 7 Unlocked</span>
+            </div>
+            <div class="achievements-grid" id="achievements-grid"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Mazbot © 2026 | Operating Systems Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- SysPet virtual pet module -->
+    <script src="pet/pet-loader.js"></script>
+    <script src="achievements.js"></script>
+    <!-- Mood / Live demo buttons -->
+    <script src="demo.js"></script>
+</body>
+
+</html>

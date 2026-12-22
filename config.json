@@ -1,0 +1,18 @@
+{
+    "collection_interval_seconds": 5,
+    "stale_after_seconds": 30,
+    "thresholds": {
+        "cpu_tired_enter": 80.0,
+        "cpu_tired_exit": 74.0,
+        "load_per_core_tired": 1.0,
+        "disk_hungry_enter": 90.0,
+        "disk_hungry_exit": 87.0,
+        "memory_worried_enter": 90.0,
+        "memory_worried_exit": 85.0,
+        "temp_feverish_enter": 80.0,
+        "temp_feverish_exit": 76.0,
+        "zombie_alert": 5,
+        "sleep_cpu_below": 10.0,
+        "sleep_after_seconds": 180
+    }
+}

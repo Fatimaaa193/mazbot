@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysPet - Intelligent System Report</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="report-header-top">
+            <div>
+                <h1>☕ SysPet Intelligent System Report</h1>
+                <p>Historical Health, Memory, Events &amp; Smart Analysis</p>
+            </div>
+            <a href="index.html" class="report-link">Back to Dashboard</a>
+        </div>
+
+        <div class="report-controls">
+            <label for="period-select">Reporting Period:</label>
+            <select id="period-select">
+                <option value="1h" selected>Last Hour</option>
+                <option value="24h">Last 24 Hours</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="custom">Custom Range</option>
+            </select>
+            <div id="custom-range-box" class="custom-range hidden">
+                <input type="datetime-local" id="custom-start" aria-label="Start date and time">
+                <span>to</span>
+                <input type="datetime-local" id="custom-end" aria-label="End date and time">
+                <button type="button" id="apply-custom-btn">Apply</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- A. OVERALL SYSTEM HEALTH & E. SMART ANALYSIS -->
+        <section>
+            <h2>A. Overall System Health &amp; Smart Analysis</h2>
+            <p id="report-period-label">Period: Last Hour</p>
+            <p id="report-date"></p>
+            <div class="report-health-box">
+                <span class="health-badge health-good" id="report-health-badge">Analyzing...</span>
+                <p id="smart-analysis" class="smart-analysis-text">Analyzing historical monitoring data...</p>
+            </div>
+        </section>
+
+        <!-- B. SYSTEM STATISTICS -->
+        <section>
+            <h2>B. System Statistics</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Current</th>
+                        <th>Period Average</th>
+                        <th>Period Peak / Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CPU Usage</td>
+                        <td id="report-cpu">--</td>
+                        <td id="stat-cpu-avg">--</td>
+                        <td id="stat-cpu-max">--</td>
+                    </tr>
+                    <tr>
+                        <td>Memory Usage</td>
+                        <td id="report-memory">--</td>
+                        <td id="stat-mem-avg">--</td>
+                        <td id="stat-mem-max">--</td>
+                    </tr>
+                    <tr>
+                        <td>Disk Usage</td>
+                        <td id="report-disk">--</td>
+                        <td id="stat-disk-avg">--</td>
+                        <td id="stat-disk-free">--</td>
+                    </tr>
+                    <tr>
+                        <td>CPU Temperature</td>
+                        <td id="report-temp">--</td>
+                        <td id="stat-temp-avg">--</td>
+                        <td id="stat-temp-max">--</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SYSTEM PERFORMANCE CHART -->
+        <section>
+            <h2>System Performance Chart</h2>
+            <p>CPU, Memory, and Disk usage across the selected reporting period.</p>
+            <div class="chart-container">
+                <svg id="performance-chart" viewBox="0 0 800 350" role="img" aria-label="System performance line chart"></svg>
+            </div>
+            <div class="chart-legend">
+                <span class="cpu-legend">● CPU Usage</span>
+                <span class="memory-legend">● Memory Usage</span>
+                <span class="disk-legend">● Disk Usage</span>
+            </div>
+        </section>
+
+        <!-- C. EVENTS, MOOD TIMELINE & SECURITY -->
+        <section>
+            <h2>C. Events, Mood Timeline &amp; Security</h2>
+            <div id="mood-durations-box" class="mood-durations-box"></div>
+            <h3>Mood Transitions &amp; Unusual Activity</h3>
+            <ul id="report-timeline">
+                <li>Loading timeline...</li>
+            </ul>
+            <h3>Security &amp; Warning Alerts</h3>
+            <ul id="report-alerts">
+                <li>Loading alerts...</li>
+            </ul>
+        </section>
+
+        <!-- D. ACHIEVEMENTS -->
+        <section>
+            <h2>D. Achievements</h2>
+            <div id="report-achievements-list">Loading achievements...</div>
+        </section>
+
+        <!-- HISTORICAL SAMPLES TABLE -->
+        <section>
+            <h2>Recorded Samples</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>CPU</th>
+                        <th>Memory</th>
+                        <th>Disk</th>
+                        <th>Temp</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table">
+                    <tr>
+                        <td colspan="5">Loading history...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="report.js"></script>
+
+</body>
+
+</html>
