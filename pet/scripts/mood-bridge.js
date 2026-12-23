@@ -39,6 +39,7 @@ window.SysPet = window.SysPet || {};
     const CONFIG = Object.assign({
         pollMs: 5000,                 // same cadence as script.js
         feverTempC: 80,               // °C  -> feverish
+        feverZombies: 5,              // zombie processes -> feverish (no sensor in a VM)
         tiredLoadPerCore: 1.0,        // 1-min load ÷ cores -> tired
         sleepCpuBelow: 10,            // %   CPU considered "idle"
         sleepAfterMs: 3 * 60 * 1000,  // idle this long -> sleeping
@@ -240,6 +241,7 @@ window.SysPet = window.SysPet || {};
         const m = coreMetrics();
         const cpu = num(m.cpu), memory = num(m.memory), disk = num(m.disk);
         const temp = temperature();
+        const zombies = num((state.raw || {}).zombie_processes);
         const load = loadAverage();
         const cores = cpuCount();
         const b = state.brain || {};
@@ -276,6 +278,13 @@ window.SysPet = window.SysPet || {};
                 title: "CPU temperature is high",
                 detail: "CPU at " + temp + "°C (fever from " + CONFIG.feverTempC + "°C)",
                 readout: Math.round(temp) + "°C"
+            };
+        } else if (zombies !== null && zombies >= CONFIG.feverZombies) {
+            candidates.feverish = {
+                source: "Collector",
+                title: "Too many zombie processes",
+                detail: zombies + " zombie processes (fever from " + CONFIG.feverZombies + ")",
+                readout: "ZOMBIE " + zombies
             };
         }
 

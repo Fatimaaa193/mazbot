@@ -331,7 +331,7 @@ async function loadAllAndRender() {
     cachedSystem = sys;
     cachedHistory = (hist && Array.isArray(hist.history)) ? hist.history : [];
     cachedMemory = mem;
-    cachedAlerts = (alerts && Array.isArray(alerts.alerts)) ? alerts.alerts : [];
+    cachedAlerts = (alerts && (alerts.recent || alerts.alerts)) || [];
     cachedAchievements = (ach && Array.isArray(ach.achievements)) ? ach.achievements : [];
 
     renderReport();

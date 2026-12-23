@@ -5,10 +5,10 @@ SysPet is an Operating Systems monitoring project that turns live Linux system m
 ## Team & Part Ownership
 | Part | Branch | Owner | Responsibilities |
 |---|---|---|---|
-| **Senses** (Collect & Log) | `senses` | Omar ([@omar1000sfb](https://github.com/omar1000sfb)) | `senses/collector.py`, `senses/logger.py`, `/proc` & `/sys` metrics, `logs/metrics.csv`, `system-data.json` |
-| **Face & Skeleton** (Web & Start) | `face` | Hamdy ([@hamdyadelh-commits](https://github.com/hamdyadelh-commits)) | `index.html`, `report.html`, `style.css`, `script.js`, `report.js`, `pet/`, `achievements.js`, `demo.js`, `run.py`, `config.json` |
-| **Brain** (Predict) | `brain` | [@Fatimaaa193](https://github.com/Fatimaaa193) | `brain/brain.py`, `brain/memory.py`, moving average + linear trend prediction, memory and achievements, `brain-data.json` |
-| **Guard Dog** (Protect) | `guard-dog` | Abdelrahman ([@Momen175](https://github.com/Momen175)) | `guard/guard_dog.py`, `sha256sum` integrity, listening ports, failed logins, unknown high-CPU checks |
+| **Senses** (Collect & Log) | `senses` | Omar ([@omar1000sfb](https://github.com/omar1000sfb)) | `senses/collector.sh`, `senses/logger.sh`, `/proc` & `/sys` metrics, `logs/metrics.csv`, `system-data.json` |
+| **Face & Skeleton** (Web & Start) | `face` | Hamdy ([@hamdyadelh-commits](https://github.com/hamdyadelh-commits)) | `index.html`, `report.html`, `style.css`, `script.js`, `report.js`, `pet/`, `achievements.js`, `demo.js`, `run.sh`, `config.json` |
+| **Brain** (Predict) | `brain` | [@Fatimaaa193](https://github.com/Fatimaaa193) | `brain/brain.sh`, `brain/brain.awk`, `brain/memory.awk`, moving average + linear trend prediction, memory and achievements, `brain-data.json` |
+| **Guard Dog** (Protect) | `guard-dog` | Abdelrahman ([@Momen175](https://github.com/Momen175)) | `guard/guard_dog.sh`, `sha256sum` integrity, listening ports, failed logins, unknown high-CPU checks |
 
 ### Mood Faces Ownership
 - **Happy, Tired**: `[Fill Name]`
@@ -17,9 +17,9 @@ SysPet is an Operating Systems monitoring project that turns live Linux system m
 - **Sleeping + Animated SVG (`pet/`)**: `[Fill Name]`
 
 ## Quick Start
-You need Python 3 and no extra packages.
+You need Linux or WSL. The project is written in Bash and awk; the only other tool is the web server that comes with Python 3 (`python3 -m http.server`).
 ```bash
-python run.py      # Linux / WSL: python3 run.py
+bash run.sh
 ```
 Then open:
 - **Dashboard**: [http://localhost:8080](http://localhost:8080)
@@ -43,8 +43,8 @@ Demo readings exist only in the browser (`demo.js`); nothing is written to the d
 ├── evidence/         # Stress diary, bug stories, decision log
 ├── index.html        # Live dashboard
 ├── report.html       # 60-minute HTML report + SVG chart
-├── achievements.js   # Bonus: 4 live system achievements
-├── run.py            # Starts all parts
+├── achievements.js   # Bonus: 7 live system achievements
+├── run.sh            # Starts all parts
 ├── DESIGN.md
 ├── AI_LOG.md
 └── README.md
@@ -52,7 +52,12 @@ Demo readings exist only in the browser (`demo.js`); nothing is written to the d
 
 ## Bonus Feature: Achievements
 The dashboard includes an **Achievements** panel (`achievements.js`) that tracks live streaks and system health:
-- **Security Guardian**: Guard Dog scans completed with no active threats.
-- **Hours Happy 24**: Continuous healthy operation without a fever toward 24 hours.
-- **Deep Sleep**: Extended low-activity / sleeping state detected.
-- **Cool System**: Sustained normal CPU temperatures without overheating.
+- **Healthy Day**: no warnings for 24 continuous hours.
+- **No Fever**: no temperature warnings for 24 continuous hours.
+- **CPU Champion**: CPU below 80% for 1 continuous hour.
+- **Peaceful Night**: CPU below 10% for 30 continuous minutes.
+- **Security Guardian**: no security events in at least 15 minutes of monitoring.
+- **Back to Normal**: recovered from a warning mood to Happy.
+- **Consistency**: at least 80% healthy samples over 3 different days.
+
+They are calculated from the recorded history in `brain/memory.awk` and shown by `achievements.js`.

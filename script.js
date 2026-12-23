@@ -129,7 +129,8 @@ let syspetConfig = {
         memory_worried_enter: 90,
         memory_worried_exit: 85,
         temp_feverish_enter: 80,
-        temp_feverish_exit: 76
+        temp_feverish_exit: 76,
+        zombie_alert: 5
     }
 };
 
@@ -344,6 +345,7 @@ function checkSystemHealth() {
     const mem = systemMetrics.memory;
     const disk = systemMetrics.disk;
     const temp = systemMetrics.temperature;
+    const zombies = systemMetrics.zombies || 0;
     const healthEl = document.getElementById("system-health");
 
     detectChangeEvents(systemMetrics);
@@ -368,6 +370,9 @@ function checkSystemHealth() {
     ) {
         mood = "feverish";
         reason = `CPU temperature is ${temp}°C (threshold ${t.temp_feverish_enter}°C)`;
+    } else if (zombies >= (t.zombie_alert ?? 5)) {
+        mood = "feverish";
+        reason = `${zombies} zombie processes (threshold ${t.zombie_alert ?? 5})`;
     } else if (
         cpu >= t.cpu_tired_enter ||
         (currentMoodState === "tired" && cpu >= t.cpu_tired_exit)
@@ -482,13 +487,13 @@ async function loadSystemData() {
             if (!isNaN(ageSec) && ageSec > syspetConfig.stale_after_seconds) {
                 setConnectionStatus(
                     false,
-                    `Collector data is stale (last update ${Math.round(ageSec)}s ago). Start the project with python run.py.`
+                    `Collector data is stale (last update ${Math.round(ageSec)}s ago). Start the project with bash run.sh.`
                 );
             } else {
                 setConnectionStatus(true);
             }
         } else {
-            setConnectionStatus(false, "Waiting for live collector timestamp (start the project with python run.py).");
+            setConnectionStatus(false, "Waiting for live collector timestamp (start the project with bash run.sh).");
         }
 
         systemMetrics = {
@@ -496,6 +501,7 @@ async function loadSystemData() {
             memory: parseMetric(data.memory),
             disk: parseMetric(data.disk),
             temperature: parseMetric(data.temperature),
+            zombies: parseMetric(data.zombie_processes),
             timestamp: data.timestamp || null,
             source: data.source || null,
             mood: data.mood || null,
@@ -520,7 +526,9 @@ async function loadSecurityAlerts() {
         alertsList.innerHTML = "";
 
         activeAlerts = Array.isArray(data.alerts) ? data.alerts : [];
-        const latestAlerts = activeAlerts.slice(0, 5);
+        // Active alerts decide the mood; the list also shows the ones that ended.
+        const recentAlerts = Array.isArray(data.recent) ? data.recent : activeAlerts;
+        const latestAlerts = recentAlerts.slice(0, 5);
 
         if (latestAlerts.length === 0) {
             const item = document.createElement("li");
@@ -570,6 +578,7 @@ async function loadPetMemory() {
             { label: "Performance Trend", value: mem.performance_trend || "stable" },
             { label: "Best Period", value: mem.best_period || "--" },
             { label: "Worst Period", value: mem.worst_period || "--" },
+            { label: "Worst Day", value: mem.worst_day || "--" },
             {
                 label: "Peak CPU",
                 value: mem.peak_cpu && mem.peak_cpu.value !== null

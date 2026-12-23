@@ -119,6 +119,11 @@
 .syspet-svg g, .syspet-svg ellipse, .syspet-svg path, .syspet-svg text {
     transform-box: fill-box;
 }
+/* groups placed with a transform attribute (eyes, mouth, sparkles) use the
+   SVG coordinates; fill-box moved the mirrored right eye out of place */
+.syspet-svg g[transform] {
+    transform-box: view-box;
+}
 
 /* body parts */
 .sp-stop-1 { stop-color: var(--pet-body-1); transition: stop-color .8s var(--pet-ease); }
